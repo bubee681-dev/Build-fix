@@ -19,9 +19,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
-      - run: gradle assembleDebug
+      - name: Build
+        run: |
+          DIR=$(dirname "$(find . -name settings.gradle.kts | head -1)")
+          gradle -p "$DIR" assembleDebug
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ github.run_number }}
           name: Build ${{ github.run_number }}
-          files: app/build/outputs/apk/debug/*.apk
+          files: "**/build/outputs/apk/debug/*.apk"
