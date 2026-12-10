@@ -19,6 +19,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
+      - name: Unzip uploaded project
+        run: |
+          mkdir -p _src
+          for z in *.zip; do [ -e "$z" ] && unzip -qo "$z" -d _src; done || true
       - name: Build
         run: |
           DIR=$(dirname "$(find . -name settings.gradle.kts | head -1)")
